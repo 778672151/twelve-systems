@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "十二系情感投入测评：60 条五级自评 + 3 道场外题，生成十二维情感画像。",
+  "description": "十二系情感投入测评：72 条五级自评 + 3 道场外题，生成十二维情感画像。",
   "scripts": {
     "serve": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",

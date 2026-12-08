@@ -262,7 +262,7 @@ export function drawShareCard(result) {
   ctx.textAlign = 'left';
   ctx.fillStyle = FAINT;
   ctx.font = `14px ${MONO}`;
-  ctx.fillText('十二系 / 60 条自评 + 3 道场外题', 88, H - 96);
+  ctx.fillText('十二系 / 72 条自评 + 3 道场外题', 88, H - 96);
   ctx.textAlign = 'right';
   ctx.fillText('结果仅用于自我探索，不构成心理诊断', W - 88, H - 96);
 

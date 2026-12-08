@@ -33,15 +33,15 @@ export function renderLanding({ hasSaved, onStart, onResume, onMethod }) {
     h('p', {
       class: 'landing-lede',
       html:
-        '同样的心动，有人把它过成日子，有人把它写成暗号，有人需要立刻听见回声。' +
-        '这里没有十二种「谁更好」，只有十二种<strong>把在意放进去的方式</strong>。' +
-        '60 条自评陈述，分开测量十二个维度；做完你会看到自己的主人设、辅助人设，以及一张十二维的情感投入图谱。',
+        '有人一认真就开始安排下个月，有人要留一扇能随时打开的窗，也有人先把话藏进一首歌。' +
+        '十二系不比较哪种爱更好，它拆开的是你在一段关系里<strong>怎么放时间、怎么要回应、怎么保护自己</strong>。' +
+        '72 条自评，十二个维度分开计分；做完你会得到主人设、辅助人设，和一张十二维分布图。',
     }),
     h(
       'div',
       { class: 'meta-row' },
       h('span', { class: 'meta-chip' }, h('b', {}, String(QUESTION_COUNT)), h('span', {}, '条自评')),
-      h('span', { class: 'meta-chip' }, h('b', {}, '5–6'), h('span', {}, '分钟')),
+      h('span', { class: 'meta-chip' }, h('b', {}, '7–8'), h('span', {}, '分钟')),
       h('span', { class: 'meta-chip' }, h('b', {}, '12'), h('span', {}, '维画像'))
     ),
     h(
@@ -209,8 +209,8 @@ export function renderQuiz({
     h(
       'div',
       { class: 'quiz-lede' },
-      h('p', { class: 'question-scene' }, '按第一反应选，不用想「哪个更像理想中的我」。'),
-      h('p', { class: 'quiz-scale-note' }, '1 完全不像我 · 3 不确定 · 5 非常像我；每一条单独选。')
+      h('p', { class: 'question-scene' }, '按第一反应选。想的是你在一段你在意的关系里通常怎么反应，不是理想中的自己。'),
+      h('p', { class: 'quiz-scale-note' }, '1 完全不像我 · 3 说不好 · 5 非常像我；每条单独判断，不用前后统一。')
     ),
     h(
       'div',
@@ -299,20 +299,20 @@ export function renderResult({ result, onShare, onCopy, onRetake, onHome, onMeth
       'CLARITY / 清晰度',
       `${result.clarity}%`,
       null,
-      `这次答案的集中程度；作答一致性 ${consistency}%（反向题与同维题目的接近程度，不是信度）。`,
+      `这次答案的集中程度。作答一致性 ${consistency}% 只检查反向题和同维题有没有明显打架，不是信度。`,
       h('div', { class: 'clarity-track' }, h('div', { class: 'clarity-fill', style: { '--w': `${result.clarity}%` } }))
     ),
     metaCard(
       'TOP DIMENSION / 最高维',
       dim.name,
       `${result.primary.score} 分`,
-      '5 条题的键控均值换算为 0–100。'
+      '6 条题的键控均值，换算成 0–100。'
     ),
     metaCard(
       'HIDDEN COMBO / 隐藏组合',
       result.combo ? result.combo.name : '未触发',
       result.combo ? '已点亮' : '阈值 75',
-      result.combo ? result.combo.line : '没有触发不代表你「不够典型」，只是这次答案没有同时推高两个维度。'
+      result.combo ? result.combo.line : '没触发只说明这次没有两个维度一起冲高，不代表你不典型。'
     )
   );
 
@@ -339,7 +339,7 @@ export function renderResult({ result, onShare, onCopy, onRetake, onHome, onMeth
           h('span', { class: 'row-label' }, h('span', { class: 'row-dot' }), itemDim.name),
           h('div', { class: 'row-track', 'aria-hidden': 'true' }, h('div', { class: 'row-fill' })),
           h('span', { class: 'row-value' }, String(item.score)),
-          h('span', { class: 'row-count' }, '5 题')
+          h('span', { class: 'row-count' }, '6 题')
         );
       })
     )
@@ -348,7 +348,7 @@ export function renderResult({ result, onShare, onCopy, onRetake, onHome, onMeth
   const reading = h(
     'section',
     { class: 'section' },
-    sectionHead('02', '这份画像怎么读', '不是判决书'),
+    sectionHead('02', '这张图怎么读', '先看整体，再看细节'),
     h(
       'div',
       { class: 'reading-grid' },
@@ -360,19 +360,19 @@ export function renderResult({ result, onShare, onCopy, onRetake, onHome, onMeth
       ),
       h(
         'div',
-        { class: 'read-card' },
+        { class: 'read-card is-strength' },
         h('span', { class: 'read-label' }, 'STRENGTH / 长处'),
         h('p', { class: 'read-text' }, dim.strength)
       ),
       h(
         'div',
-        { class: 'read-card' },
+        { class: 'read-card is-cost' },
         h('span', { class: 'read-label' }, 'COST / 代价'),
         h('p', { class: 'read-text' }, dim.cost)
       ),
       h(
         'div',
-        { class: 'read-card' },
+        { class: 'read-card is-misread' },
         h('span', { class: 'read-label' }, 'MISREAD / 常被误读'),
         h('p', { class: 'read-text' }, dim.misread)
       ),
@@ -423,7 +423,7 @@ export function renderResult({ result, onShare, onCopy, onRetake, onHome, onMeth
   const relations = h(
     'section',
     { class: 'section' },
-    sectionHead('05', '你和别人的接口', '不是配不配，是顺不顺'),
+    sectionHead('05', '你和别人的接口', '看相处顺不顺'),
     h(
       'div',
       { class: 'relations' },
@@ -447,7 +447,7 @@ export function renderResult({ result, onShare, onCopy, onRetake, onHome, onMeth
   const aux = h(
     'section',
     { class: 'section' },
-    sectionHead('06', result.isDual ? '另一个并列的你' : '你的辅助人设', result.isDual ? '两套系统同时运转' : '排在第二，不等于次要'),
+    sectionHead('06', result.isDual ? '另一个并列的你' : '你的辅助人设', result.isDual ? '两套系统同时运转' : '第二高，不是替补'),
     h(
       'div',
       { class: 'aux-card', style: { '--c': second.color } },
@@ -496,9 +496,9 @@ export function renderResult({ result, onShare, onCopy, onRetake, onHome, onMeth
     h(
       'p',
       { class: 'result-end-lede' },
-      '这是一张此刻的自画像，不是对你的判决。人会变，关系会变，同一套题在不同阶段也可能给出不同的分布。' +
-        '如果某个描述让你不舒服，你可以不认领它；如果某个描述让你松了一口气，可以把它当作一个开始。' +
-        '结果不构成心理诊断，也不替代专业支持。'
+      '这是一张此刻的自画像，不是判决书。人会变，关系也会变，同一套题隔一段时间再做，分布可能不一样。' +
+        '哪一句不像你，可以不认领；哪一句让你松了口气，可以把它当一个开始。' +
+        '它不构成心理诊断，也不能替代专业支持。'
     ),
     h(
       'div',
@@ -546,19 +546,19 @@ export function renderMethod({ onBack }) {
         '十二系不是把所有人分成十二个盒子。每个人身上都有十二个维度，只是高低不同。' +
           '你可以在「重力系」很高的时候，同时有不错的「浮力系」和「清醒系」；也可以在两套系统之间来回切换。'
       ),
-      h('h2', {}, '为什么用 60 条自评'),
+      h('h2', {}, '为什么用 72 条自评'),
       h(
         'p',
         {},
         '旧版用「四选一」的迫选情境。迫选要求你在四个不同维度里挑一个，适合制造类型感，' +
           '但它测的是相对优先，不是每个维度各自的强度；选项之间的社会赞许度也很难完全拉平。' +
-          '新版改成 60 条独立自评：每条只问一个具体反应，用 5 点符合度回答，十二个维度分开计分，' +
+          '新版改成 72 条独立自评：每条只问一个具体反应，用 5 点符合度回答，十二个维度分开计分，' +
           '不再逼你在「靠近」和「退后」之间二选一。'
       ),
       h(
         'p',
         {},
-        '每维 5 条，其中 4 条正向、1 条反向。反向题用来检查作答一致性，也减少「一路选很像」的默认倾向；' +
+        '每维 6 条，其中 4 条正向、2 条反向。反向题用来检查作答一致性，也减少「一路选很像」的默认倾向；' +
           '它不单独构成一个新的维度。题目按维度轮转，每页 6 条，避免一页全是同一种问法。'
       ),
       h(
@@ -572,7 +572,7 @@ export function renderMethod({ onBack }) {
         'ul',
         {},
         h('li', {}, '每题 1–5 分；反向题按 6 − 原分计入。'),
-        h('li', {}, '维度得分 = 该维 5 条题的键控均值（1–5）换算成 0–100：((均值 − 1) ÷ 4) × 100。'),
+        h('li', {}, '维度得分 = 该维 6 条题的键控均值（1–5）换算成 0–100：((均值 − 1) ÷ 4) × 100。'),
         h('li', {}, '前二名差距 ≤ 5 分时标为「双主设」；同分时按均值、再按固定维度顺序决定先后。'),
         h('li', {}, '两个维度同时 ≥ 75 会点亮隐藏组合：锚、风、潮汐，按优先级只显示一个。')
       ),

@@ -5,6 +5,7 @@ import { DIM_CODES } from '../assets/js/data/dims.js';
 import {
   QUESTIONS,
   PAGES,
+  PAGE_LABELS,
   EXTRAS,
   QUESTION_COUNT,
   LIKERT_LABELS,
@@ -40,27 +41,39 @@ function answersForMany(codes, direct = 5, reverse = 1) {
   });
 }
 
-test('题库是 60 条，分成 10 页，每页 6 条', () => {
-  assert.equal(QUESTION_COUNT, 60);
-  assert.equal(QUESTIONS.length, 60);
-  assert.equal(PAGES.length, 10);
+test('题库是 72 条，分成 12 页，每页 6 条且覆盖 6 个不同维度', () => {
+  assert.equal(QUESTION_COUNT, 72);
+  assert.equal(QUESTIONS.length, 72);
+  assert.equal(PAGES.length, 12);
+  assert.equal(PAGE_LABELS.length, 12);
   for (const page of PAGES) {
     assert.equal(page.length, 6);
     assert.equal(new Set(page.map((question) => question.dim)).size, 6);
   }
 });
 
-test('每个维度恰好 5 条，其中 1 条反向题', () => {
+test('每个维度恰好 6 条，其中 2 条反向题', () => {
   assert.equal(DIM_CODES.length, 12);
   for (const code of DIM_CODES) {
     const items = QUESTIONS.filter((question) => question.dim === code);
-    assert.equal(items.length, 5, code);
-    assert.equal(items.filter((question) => question.reverse).length, 1, code);
+    assert.equal(items.length, 6, code);
+    assert.equal(items.filter((question) => question.reverse).length, 2, code);
   }
-  assert.equal(QUESTIONS.filter((question) => question.reverse).length, 12);
+  assert.equal(QUESTIONS.filter((question) => question.reverse).length, 24);
 });
 
-test('题目 id 唯一，且不直接出现维度名', () => {
+test('反向题不在同一维连续出现', () => {
+  for (const code of DIM_CODES) {
+    const indexes = QUESTIONS
+      .map((question, index) => ({ question, index }))
+      .filter(({ question }) => question.dim === code && question.reverse)
+      .map(({ index }) => index);
+    assert.equal(indexes.length, 2, code);
+    assert.ok(Math.abs(indexes[0] - indexes[1]) > 1, code);
+  }
+});
+
+test('题目 id 唯一，且题干不直接出现维度名', () => {
   assert.equal(new Set(QUESTIONS.map((question) => question.id)).size, QUESTIONS.length);
   for (const question of QUESTIONS) {
     assert.ok(question.text.length >= 8, question.id);
@@ -72,7 +85,7 @@ test('题目 id 唯一，且不直接出现维度名', () => {
 test('5 点量表标签完整，长标签与短标签一一对应', () => {
   assert.equal(LIKERT_LABELS.length, 5);
   assert.equal(LIKERT_SHORT.length, 5);
-  assert.deepEqual(LIKERT_LABELS, ['完全不像我', '不太像我', '不确定', '比较像我', '非常像我']);
+  assert.deepEqual(LIKERT_LABELS, ['完全不像我', '不太像我', '说不好', '比较像我', '非常像我']);
 });
 
 test('场外题 3 道，每题 4 个不重复选项', () => {
@@ -84,13 +97,13 @@ test('场外题 3 道，每题 4 个不重复选项', () => {
   }
 });
 
-test('全选“不确定”时，十二维都是 50 分', () => {
+test('全选“说不好”时，十二维都是 50 分', () => {
   const scores = computeScores(neutralAnswers());
   for (const code of DIM_CODES) {
     assert.equal(scores[code].score, 50, code);
     assert.equal(scores[code].mean, 3);
-    assert.equal(scores[code].answered, 5);
-    assert.equal(scores[code].total, 5);
+    assert.equal(scores[code].answered, 6);
+    assert.equal(scores[code].total, 6);
   }
 });
 
@@ -133,7 +146,7 @@ test('前二名同分时标为双主设，并按固定维度顺序稳定排序',
   assert.equal(result.secondary.code, 'guard');
 });
 
-test('反向题与同维其余题差距越大，作答一致性越低', () => {
+test('两条反向题都参与一致性计算，矛盾越多分越低', () => {
   const consistent = buildResult(answersForMany(['gravity', 'guard'], 5, 1), extras());
   assert.equal(consistent.consistency, 100);
 
@@ -147,10 +160,10 @@ test('反向题与同维其余题差距越大，作答一致性越低', () => {
 });
 
 test('整列同选会触发直选提示，中间选项过多会触发中间提示', () => {
-  assert.equal(responseQuality(new Array(60).fill(5)).level, 'watch');
-  assert.ok(responseQuality(new Array(60).fill(5)).flags.includes('straight'));
-  assert.ok(responseQuality(new Array(60).fill(3)).flags.includes('neutral'));
-  assert.equal(responseQuality(Array.from({ length: 60 }, (_, index) => (index % 2 ? 1 : 5))).level, 'ok');
+  assert.equal(responseQuality(new Array(72).fill(5)).level, 'watch');
+  assert.ok(responseQuality(new Array(72).fill(5)).flags.includes('straight'));
+  assert.ok(responseQuality(new Array(72).fill(3)).flags.includes('neutral'));
+  assert.equal(responseQuality(Array.from({ length: 72 }, (_, index) => (index % 2 ? 1 : 5))).level, 'ok');
 });
 
 test('隐藏组合按锚 → 风 → 潮汐的优先级触发', () => {

@@ -1,5 +1,5 @@
 // 零依赖浏览器验收：本地服务器 + Edge headless + CDP。
-// 覆盖：封面、开始、返回上一组、60 条计分 + 3 道场外全流程、结果结构、390px 移动端、file:// 离线。
+// 覆盖：封面、开始、返回上一组、72 条计分 + 3 道场外全流程、结果结构、390px 移动端、file:// 离线。
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -237,7 +237,7 @@ async function answerExtras(page, optionIndex = 0) {
 }
 
 async function answerAll(page, pattern = [1, 3, 0, 2]) {
-  for (let pageIndex = 0; pageIndex < 10; pageIndex += 1) {
+  for (let pageIndex = 0; pageIndex < 12; pageIndex += 1) {
     await page.waitFor(`document.querySelector('.quiz-likert')`);
     const values = [4, 2, 5, 1, 3, 4].map((value, index) => ((value + pageIndex + index) % 5) + 1);
     await fillPage(page, values);
@@ -370,7 +370,7 @@ try {
     '返回后没有保留已选答案'
   );
 
-  // 重置，完整跑 10 页 + 3 道场外题。
+  // 重置，完整跑 12 页 + 3 道场外题。
   await page.evaluate(`document.querySelector('.brand').click()`);
   await page.waitFor(`document.querySelector('.landing')`);
   await page.click('.cta-row .btn');
@@ -422,7 +422,7 @@ try {
   await page.evaluate(`localStorage.setItem('twelve-systems:theme', 'light')`);
 
   // 移动端答题页：清掉本轮结果，重新从封面进入第一组。
-  await page.evaluate('localStorage.clear()');
+  await page.evaluate(`localStorage.clear(); localStorage.setItem('twelve-systems:theme', 'light')`);
   await page.goto(`${live}?fresh=quiz`);
   await page.waitFor(`document.querySelector('.landing')`);
   await page.click('.cta-row .btn');

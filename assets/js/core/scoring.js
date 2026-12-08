@@ -1,5 +1,5 @@
 // 计分与画像：纯函数，不依赖 DOM，便于 Node 直接测试。
-// 60 条 5 点李克特：每维 5 条（4 正 + 1 反），得分 = 该维题目键控均值换算为 0–100。
+// 72 条 5 点李克特：每维 6 条（4 正 + 2 反），得分 = 该维题目键控均值换算为 0–100。
 
 import { DIM_CODES, DIM_BY_CODE } from '../data/dims.js';
 import { QUESTIONS, EXTRAS, LIKERT_LABELS } from '../data/questions.js';
@@ -32,7 +32,7 @@ export function emptyScores() {
 }
 
 /**
- * @param {number[]} answers 长度为 60 的 1–5 数组；未答为 null/undefined。
+ * @param {number[]} answers 长度为 72 的 1–5 数组；未答为 null/undefined。
  * @returns {Record<string, {code:string, score:number, mean:number, answered:number, total:number, evidence:Array}>}
  */
 export function computeScores(answers = []) {
@@ -105,20 +105,20 @@ export function consistencyOf(answers = []) {
 
   for (const code of DIM_CODES) {
     const direct = [];
-    let reverseKeyed = null;
+    const reverseKeyed = [];
 
     for (let index = 0; index < QUESTIONS.length; index += 1) {
       const question = QUESTIONS[index];
       if (question.dim !== code) continue;
       const raw = answers[index];
       if (!isValidResponse(raw)) continue;
-      if (question.reverse) reverseKeyed = LIKERT_MAX + LIKERT_MIN - raw;
+      if (question.reverse) reverseKeyed.push(LIKERT_MAX + LIKERT_MIN - raw);
       else direct.push(raw);
     }
 
-    if (reverseKeyed !== null && direct.length > 0) {
+    if (reverseKeyed.length > 0 && direct.length > 0) {
       const directMean = direct.reduce((sum, value) => sum + value, 0) / direct.length;
-      diffs.push(Math.abs(reverseKeyed - directMean));
+      for (const value of reverseKeyed) diffs.push(Math.abs(value - directMean));
     }
   }
 
@@ -213,7 +213,7 @@ const EXTRA_LABELS = {
 };
 
 /**
- * @param {number[]} answers 60 个 1–5 的作答
+ * @param {number[]} answers 72 个 1–5 的作答
  * @param {string[]} extraAnswers 3 个场外选项 id
  */
 export function buildResult(answers = [], extraAnswers = []) {
