@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f0e8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231c1a17'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%23f4f0e8'%3E12%3C/text%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="十二系情感投入测评：60 条五级自评，加上 3 道场外题，生成一张十二维的情感投入画像。结果仅用于自我探索。"
+    />
+    <title>十二系 · 情感投入测评</title>
+    <script>
+      // 首屏前定色，避免夜间模式下闪白。
+      (function () {
+        try {
+          var saved = localStorage.getItem('twelve-systems:theme');
+          var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#16151a' : '#f4f0e8');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app">跳到正文</a>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar" id="topbar"></header>
+    <main id="app" tabindex="-1"></main>
+    <footer class="footer">
+      <div class="footer-inner">
+        <p class="footer-mark">十二系 <span>·</span> 情感投入测评</p>
+        <p class="footer-note">
+          结果仅用于自我探索，不构成心理诊断，也不代表任何人的全部。你没有必要活成任何一系的解释。
+        </p>
+        <p class="footer-meta"><span>60 条自评 + 3 道场外</span><span>约 5–6 分钟</span><span>本地计算，不上传答案</span></p>
+      </div>
+    </footer>
+    <noscript>
+      <p class="noscript">这个测评需要 JavaScript。请换一个支持 JavaScript 的浏览器，或关闭脚本拦截后重试。</p>
+    </noscript>
+    <script src="./dist/app.js" defer></script>
+  </body>
+</html>
