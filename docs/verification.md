@@ -81,7 +81,16 @@ npm run e2e
 - 键盘 1–5、← 返回只做了代码实现与部分自动化检查，没有做完整的人工键盘走查。
 - 没有屏幕阅读器（VoiceOver / NVDA）实测。
 
-## 7. 结论
+## 7. 公网部署
+
+- 地址：https://778672151.github.io/twelve-systems/
+- 托管：GitHub Pages，仓库 `778672151/twelve-systems`，`main` 分支根目录，HTTPS 强制。
+- 2026-12-08 上线后检查：首页 200（2375 bytes）、`assets/css/styles.css` 200（39038 bytes）、`dist/app.js` 200（123122 bytes）。
+- 公网冒烟（Playwright + Edge，1280×900、浅色）通过：标题正确、封面渲染、开始按钮 1 个、进入答题、首组 6 条、首题可选中；0 console error、0 HTTP ≥400。
+- 截图：`docs/screenshots/08-live-public.png`、`docs/screenshots/09-live-quiz.png`（截图不随仓库发布，`.gitignore` 已排除）。
+- 说明：首次用 `networkidle` 等待超时（页面本身已加载），改用 `domcontentloaded` + `.landing` 可见性等待后通过；这是测试等待条件问题，不是页面加载失败。
+
+## 8. 结论
 
 这版可以作为“结构更合理的自我探索工具”交付：60 条独立自评、5 点、每维 5 条、12 条反向、10 页、0–100 分、清晰度/一致性/质量提示、边界声明齐全。它**不是**经过心理测量学验证的量表，不能把“更合理”说成“更准确”或“已认证”。
 

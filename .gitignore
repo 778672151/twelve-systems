@@ -1,3 +1,4 @@
 node_modules/
 docs/screenshots/
+tests/live-smoke.mjs
 *.log
